@@ -570,7 +570,10 @@ monthSel.addEventListener('change', function(){ showWeek(monthSel.value, 1); win
   setInterval(function(){
     var d=duePost();
     if(d && d.kind==='today' && 'Notification' in window && Notification.permission==='granted'){
-      try{ new Notification('Noémie Collection — Post '+d.p.n+' à publier', { body: d.p.title }); }catch(e){}
+      var nk='nc-notified-'+d.p.date; var doneToday=false;
+      try{ doneToday = localStorage.getItem(nk)===todayStr(); }catch(e){}
+      if(doneToday) return;
+      try{ new Notification('Noémie Collection — Post '+d.p.n+' à publier', { body: d.p.title }); localStorage.setItem(nk, todayStr()); }catch(e){}
     }
   }, 60000);
   render();

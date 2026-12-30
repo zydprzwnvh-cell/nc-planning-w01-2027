@@ -54,20 +54,22 @@ body{font-family:Lato,Arial,sans-serif;background:#fff;color:#696969}
 </div>
 
 <script>
-// Auto-redirect to current week if visiting hub
+// Auto-redirect to current week
 (function(){
   if(window.location.search.includes('hub')) return;
   var now = new Date();
   var month = now.getMonth() + 1;
   var year = now.getFullYear();
   var date = now.getDate();
-  
+
   if(year === 2027 && month === 1) {
     var wk = 1;
     if(date >= 12 && date <= 18) wk = 2;
     else if(date >= 19 && date <= 25) wk = 3;
     else if(date >= 26) wk = 4;
     window.location.replace('/nc-planning-w01-2027/2027-01/semaine-' + wk + '.html');
+  } else if(year === 2026 && month === 12 && date >= 31) {
+    window.location.replace('/nc-planning-w01-2027/2027-01/semaine-1.html');
   }
 })();
 </script>

@@ -26,8 +26,8 @@ h2{font-family:Georgia,serif;font-weight:400;font-size:27px;color:#14110D;margin
 img.thumb,textarea{max-width:100%}
 textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;border:1px solid #d8cdb4;background:#fff;color:#222;resize:vertical}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
-.copy{background:#14110D;color:#E2C27D;border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer}
-.dl{background:#A8843A;color:#fff;border:0;cursor:pointer;font-family:inherit;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700}
+
+
 .pub{background:#0A66C2;color:#fff;border:0;cursor:pointer;font-family:inherit;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:9px}
 .pub .in{background:#fff;color:#0A66C2;font-weight:900;font-size:14px;border-radius:4px;padding:2px 6px;line-height:1}
 .copy:active,.dl:active,.pub:active{transform:scale(.98)}
@@ -45,7 +45,7 @@ textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;fo
 .soon ul{margin-left:20px;font-size:16px;line-height:1.7;color:#3a352c}
 .soon p{font-size:15px;color:#6d6350;margin-top:12px;line-height:1.6}
 .idea{width:100%;margin:6px 0;padding:10px 12px;font-size:16px;line-height:1.45;border:1px solid #d8cdb4;border-radius:8px;background:#fff;font-family:inherit;color:#14110D;resize:vertical}
-.addidea{margin-top:10px;background:#14110D;color:#E2C27D;border:0;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+
 .monthbar{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
 .monthbar label{font-weight:700;color:#14110D;font-size:16px}
 #monthSel{font-size:16px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid #A8843A;background:#fffdf7;color:#14110D;font-family:inherit}
@@ -55,7 +55,7 @@ textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;fo
 .headtext{flex:1;min-width:0}
 .pill.type::before{content:"▣ "}
 .pill.type.video::before{content:"▶ "}
-.sendbtn{margin-top:14px;background:#A8843A;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+
 @media(max-width:760px){.head img.logo{height:48px}.head{gap:16px}}
 
 /* match noemiecollection.com */
@@ -67,8 +67,8 @@ body{background:#fff;color:#696969;font-family:Lato,Arial,sans-serif}
 h2{font-family:Cinzel,Marcellus,serif;letter-spacing:.04em;color:#14110D}
 .card{background:#fff;border-color:#e5e5e5}
 textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-serif}
-.copy{border-radius:4px;text-transform:uppercase;letter-spacing:.08em;background:#0B0B0B;font-size:13px;padding:12px 22px}
-.dl{border-radius:4px;text-transform:uppercase;letter-spacing:.08em;background:#B9975B;font-size:13px;padding:12px 22px}
+
+
 .tab{border-radius:3px;text-transform:uppercase;letter-spacing:.07em;background:#fff;color:#696969;border:1px solid #ddd;font-size:13px}
 .tab.active{background:#0B0B0B;color:#fff;border-color:#0B0B0B}
 #monthSel{border-radius:3px;border:1px solid #ddd;background:#fff}
@@ -124,13 +124,38 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
   textarea{font-size:15px}
 }
 
-.addidea,.sendbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 22px;font-size:15px;font-weight:700;line-height:1;border-radius:999px;vertical-align:middle;box-sizing:border-box}
+
 #sendIdeasBottom{margin:12px 0 0 0}
 
-.addidea,.sendbtn{border-radius:4px;text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:700;padding:12px 22px;min-height:0;line-height:1.1}
-.addidea{background:#0B0B0B;color:#E2C27D}
-.sendbtn{background:#B9975B;color:#fff}
+
+
+
 .tab,#monthSel,.wknav a{border-radius:4px}
+
+.copy, .dl, .addidea, .sendbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1;
+  box-sizing: border-box;
+  vertical-align: middle;
+  height: 42px;
+  transition: transform .1s ease, filter .1s ease;
+}
+.copy, .addidea { background: #0B0B0B; color: #E2C27D; }
+.dl, .sendbtn { background: #B9975B; color: #fff; }
+.copy:active, .dl:active, .addidea:active, .sendbtn:active { transform: scale(.97); }
+.ideabars { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 </style></head>
 <body><div class="wrap"><div class="head"><img class="logo" src="/nc-planning-w01-2027/assets/logo-white.png" alt="Noémie Collection"><div class="headtext">
     <h1>Noémie Collection<br><span class="g">Planning LinkedIn</span></h1>

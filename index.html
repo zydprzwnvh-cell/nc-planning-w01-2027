@@ -526,7 +526,9 @@ monthSel.addEventListener('change', function(){ showWeek(monthSel.value, 1); win
     var t=todayStr();
     var today=posts.filter(function(p){ return p.date===t && !isDone(p); })[0];
     if(today) return {p:today, kind:'today'};
-    var missed=posts.filter(function(p){ return p.date<t && !isDone(p); });
+    var tDate=new Date(t+'T12:00:00'); tDate.setDate(tDate.getDate()-2);
+    var cutoff=tDate.getFullYear()+'-'+pad(tDate.getMonth()+1)+'-'+pad(tDate.getDate());
+    var missed=posts.filter(function(p){ return p.date<t && p.date>=cutoff && !isDone(p); });
     if(missed.length) return {p:missed[missed.length-1], kind:'missed'};
     var next=posts.filter(function(p){ return p.date>t; })[0];
     if(next){

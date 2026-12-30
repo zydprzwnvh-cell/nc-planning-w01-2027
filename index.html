@@ -117,6 +117,7 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
   var ym=t.slice(0,7); var d=new Date(t+'T12:00:00');
   // week number inside month: 1-7→1, 8-14→2, 15-21→3, 22-28→4, 29+→1 of next? use last week 4
   var wk=Math.min(4, Math.ceil(d.getDate()/7)); if(d.getDate()>=29) wk=d.getDate()>=1?4:4;
+  if(ym<'2027-01'){ym='2027-01';wk=1;}
   var url='/nc-planning-w01-2027/'+ym+'/semaine-'+wk+'.html';
   location.replace(url);
 })();

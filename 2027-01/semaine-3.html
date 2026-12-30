@@ -161,7 +161,8 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
 .copy, .addidea { background: #0B0B0B; color: #E2C27D; }
 .dl, .sendbtn { background: #B9975B; color: #fff; }
 .copy:active, .dl:active, .addidea:active, .sendbtn:active { transform: scale(.97); }
-.ideabars { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.ideabars { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: 12px; }
+@media(max-width:480px){ .ideabars{ gap:8px } .addidea,.sendbtn{ padding:10px 14px; font-size:12px; height:40px } }
 </style></head>
 <body><div class="wrap"><div class="head"><img class="logo" src="/nc-planning-w01-2027/assets/logo-white.png" alt="Noémie Collection"><div class="headtext">
     <h1>Noémie Collection<br><span class="g">Planning LinkedIn</span></h1>

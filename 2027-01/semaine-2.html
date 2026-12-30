@@ -275,10 +275,17 @@ document.querySelectorAll('.copy').forEach(function(btn){
 });
 document.querySelectorAll('.dl[data-dl]').forEach(function(btn){
   btn.addEventListener('click', async function(){
-    var orig=btn.textContent; btn.textContent='Preparing…'; btn.disabled=true;
-    try{ await downloadAsset(btn.dataset.dl); btn.textContent='Downloaded ✓'; }
-    catch(e){ btn.textContent='Tap to open'; window.open(btn.dataset.dl,'_blank'); }
-    setTimeout(function(){btn.textContent=orig; btn.disabled=false;},2200);
+    if(btn.disabled) return;
+    var orig=btn.textContent; btn.disabled=true; btn.style.background='';
+    btn.textContent='Téléchargement… 0 %';
+    function setP(p){
+      if(p===null){ btn.style.background='linear-gradient(to right,#7a5f22 50%,#B9975B 50%)'; btn.textContent='Téléchargement…'; return; }
+      btn.style.background='linear-gradient(to right,#7a5f22 '+p+'%,#B9975B '+p+'%)';
+      btn.textContent='Téléchargement… '+p+' %';
+    }
+    try{ await downloadAsset(btn.dataset.dl, setP); btn.textContent='Téléchargé ✓'; }
+    catch(e){ btn.textContent='Ouvrir le fichier'; window.open(btn.dataset.dl,'_blank'); }
+    setTimeout(function(){btn.textContent=orig; btn.disabled=false; btn.style.background='';},1800);
   });
 });
 </script><script>

@@ -15,18 +15,20 @@ body{font-family:Arial,Helvetica,sans-serif;background:#F5EFE3;color:#3a352c}
 .body{flex:1;min-width:0}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#A8843A}
 h2{font-family:Georgia,serif;font-weight:400;font-size:27px;color:#14110D;margin:6px 0 10px;line-height:1.2}
-.pill{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:6px 14px;margin-right:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:6px 14px}
 .pill.date{background:#14110D;color:#E2C27D}
 .pill.type{border:2px solid #A8843A;color:#A8843A}
 .pill.type.video{background:#A8843A;color:#fff}
-.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .plat{font-size:15px;color:#8a7c5c}
 img.thumb,textarea{max-width:100%}
 textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;border:1px solid #d8cdb4;background:#fff;color:#222;resize:vertical}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
 .copy{background:#14110D;color:#E2C27D;border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer}
 .dl{background:#A8843A;color:#fff;border:0;cursor:pointer;font-family:inherit;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700}
-.copy:active,.dl:active{transform:scale(.98)}
+.pub{background:#0A66C2;color:#fff;border:0;cursor:pointer;font-family:inherit;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:9px}
+.pub .in{background:#fff;color:#0A66C2;font-weight:900;font-size:14px;border-radius:4px;padding:2px 6px;line-height:1}
+.copy:active,.dl:active,.pub:active{transform:scale(.98)}
 .fname{margin-top:10px;font-size:13px;color:#8a7c5c}
 .foot{margin-top:28px;font-size:15px;color:#6d6350;line-height:1.6}
 @media(max-width:760px){.card{flex-direction:column;padding:16px}.thumb{width:100%;height:auto;aspect-ratio:1}.head{padding:22px 20px}.head h1{font-size:26px}.wrap{padding:16px 12px 40px}}
@@ -34,7 +36,7 @@ textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;fo
 <div class="wrap">
   <div class="head">
     <h1>Noémie Collection — <span class="g">Planning semaine 1</span></h1>
-    <p>31 décembre 2026 au 10 janvier 2027 · 8 publications<br>Visuel à gauche, caption à droite — <b>Copy caption</b> pour copier le texte, <b>Download HD</b> pour enregistrer le visuel en pleine qualité.</p>
+    <p>31 décembre 2026 au 10 janvier 2027 · 8 publications<br>Visuel à gauche, caption à droite — <b>Copy caption</b> copie le texte, <b>Download HD</b> enregistre le visuel, <b>Publish on LinkedIn</b> copie + télécharge + ouvre LinkedIn.</p>
   </div>
 
   <section class="card">
@@ -57,6 +59,7 @@ Cap Malheureux · +230 5942 4247 · noemiecollection.com
       <div class="btns">
         <button class="copy" data-cap="cap1">Copy caption</button>
         <button class="dl" data-dl="assets/01-Bonne-annee-2027.png">Download HD image</button>
+        <button class="pub" data-cap="cap1" data-dl="assets/01-Bonne-annee-2027.png"><span class="in">in</span> Publish on LinkedIn</button>
       </div>
       <div class="fname">01-Bonne-annee-2027.png</div>
     </div>
@@ -84,6 +87,7 @@ Bienvenue chez vous, bienvenue chez nous.
       <div class="btns">
         <button class="copy" data-cap="cap2">Copy caption</button>
         <button class="dl" data-dl="assets/02-Une-adresse-un-art-de-vivre.png">Download HD image</button>
+        
       </div>
       <div class="fname">02-Une-adresse-un-art-de-vivre.png</div>
     </div>
@@ -110,6 +114,7 @@ Fondatrice — Noémie Collection, Cap Malheureux</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap3">Copy caption</button>
         <button class="dl" data-dl="assets/03-Une-agence-a-taille-humaine.mp4">Download HD video (MP4)</button>
+        <button class="pub" data-cap="cap3" data-dl="assets/03-Une-agence-a-taille-humaine.mp4"><span class="in">in</span> Publish on LinkedIn</button>
       </div>
       <div class="fname">03-Une-agence-a-taille-humaine.mp4</div>
     </div>
@@ -140,6 +145,7 @@ Dites-moi ce que vous cherchez — je m&#x27;occupe du reste.
       <div class="btns">
         <button class="copy" data-cap="cap4">Copy caption</button>
         <button class="dl" data-dl="assets/04-Services.png">Download HD image</button>
+        <button class="pub" data-cap="cap4" data-dl="assets/04-Services.png"><span class="in">in</span> Publish on LinkedIn</button>
       </div>
       <div class="fname">04-Services.png</div>
     </div>
@@ -166,6 +172,7 @@ Fondatrice — Noémie Collection, Cap Malheureux · +230 5942 4247</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap5">Copy caption</button>
         <button class="dl" data-dl="assets/05-Rencontrer-Noemie.png">Download HD image</button>
+        <button class="pub" data-cap="cap5" data-dl="assets/05-Rencontrer-Noemie.png"><span class="in">in</span> Publish on LinkedIn</button>
       </div>
       <div class="fname">05-Rencontrer-Noemie.png</div>
     </div>
@@ -188,6 +195,7 @@ Vous cherchez dans le Nord ? Parlons-en simplement.
       <div class="btns">
         <button class="copy" data-cap="cap6">Copy caption</button>
         <button class="dl" data-dl="assets/06-Cap-Malheureux.png">Download HD image</button>
+        <button class="pub" data-cap="cap6" data-dl="assets/06-Cap-Malheureux.png"><span class="in">in</span> Publish on LinkedIn</button>
       </div>
       <div class="fname">06-Cap-Malheureux.png</div>
     </div>
@@ -210,6 +218,7 @@ Un projet pour 2027 ? Commencez par une conversation.
       <div class="btns">
         <button class="copy" data-cap="cap7">Copy caption</button>
         <button class="dl" data-dl="assets/07-Nos-biens.png">Download HD image</button>
+        
       </div>
       <div class="fname">07-Nos-biens.png</div>
     </div>
@@ -235,6 +244,7 @@ Cap Malheureux · +230 5942 4247 · noemiecollection.com
       <div class="btns">
         <button class="copy" data-cap="cap8">Copy caption</button>
         <button class="dl" data-dl="assets/08-Toute-lile.png">Download HD image</button>
+        <button class="pub" data-cap="cap8" data-dl="assets/08-Toute-lile.png"><span class="in">in</span> Publish on LinkedIn</button>
       </div>
       <div class="fname">08-Toute-lile.png</div>
     </div>
@@ -242,38 +252,42 @@ Cap Malheureux · +230 5942 4247 · noemiecollection.com
   <p class="foot">À valider avant publication. Planning préparé par Ishfaque Baijoo pour Noémie Collection, Cap Malheureux.</p>
 </div>
 <script>
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t.value); return true; }catch(e){}
+  t.focus(); t.select();
+  try{ return document.execCommand('copy'); }catch(e){ return false; }
+}
+async function downloadAsset(url){
+  var res=await fetch(url); if(!res.ok) throw new Error(res.status);
+  var blob=await res.blob(); var o=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=o; a.download=url.split('/').pop();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(o)},4000);
+}
 document.querySelectorAll('.copy').forEach(function(btn){
   btn.addEventListener('click', async function(){
-    var t=document.getElementById(btn.dataset.cap);
-    var orig=btn.textContent;
-    try{
-      await navigator.clipboard.writeText(t.value);
-      btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent=orig},1800); return;
-    }catch(e){}
-    t.focus(); t.select();
-    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    var t=document.getElementById(btn.dataset.cap), orig=btn.textContent;
+    var ok=await copyText(t);
     btn.textContent = ok ? 'Copied ✓' : 'Selected — press Cmd/Ctrl+C';
     setTimeout(function(){btn.textContent=orig},2200);
   });
 });
-
 document.querySelectorAll('.dl').forEach(function(btn){
   btn.addEventListener('click', async function(){
-    var url=btn.dataset.dl, name=url.split('/').pop(), orig=btn.textContent;
-    btn.textContent='Preparing…'; btn.disabled=true;
-    try{
-      var res=await fetch(url); if(!res.ok) throw new Error(res.status);
-      var blob=await res.blob();
-      var o=URL.createObjectURL(blob);
-      var a=document.createElement('a'); a.href=o; a.download=name;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){URL.revokeObjectURL(o)},4000);
-      btn.textContent='Downloaded ✓';
-    }catch(e){
-      btn.textContent='Tap to open';
-      window.open(url,'_blank');
-    }
+    var orig=btn.textContent; btn.textContent='Preparing…'; btn.disabled=true;
+    try{ await downloadAsset(btn.dataset.dl); btn.textContent='Downloaded ✓'; }
+    catch(e){ btn.textContent='Tap to open'; window.open(btn.dataset.dl,'_blank'); }
     setTimeout(function(){btn.textContent=orig; btn.disabled=false;},2200);
+  });
+});
+document.querySelectorAll('.pub').forEach(function(btn){
+  btn.addEventListener('click', async function(){
+    var orig=btn.innerHTML;
+    window.open('https://www.linkedin.com/feed/','_blank');
+    var t=document.getElementById(btn.dataset.cap);
+    await copyText(t);
+    try{ await downloadAsset(btn.dataset.dl); }catch(e){}
+    btn.innerHTML='Opening LinkedIn ✓'; setTimeout(function(){btn.innerHTML=orig},2500);
   });
 });
 </script>

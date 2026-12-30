@@ -95,7 +95,6 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
   </div>
 
 </div>
-  <div class="ticker" aria-label="Prochains posts"><div class="ticker-track" id="tickerTrack"></div></div>
   <div class="monthbar"><label for="monthSel">Mois</label><select id="monthSel"><option value="2027-01" selected>Janvier 2027</option><option value="2027-02">Février 2027</option><option value="2027-03">Mars 2027</option><option value="2027-04">Avril 2027</option><option value="2027-05">Mai 2027</option><option value="2027-06">Juin 2027</option><option value="2027-07">Juillet 2027</option><option value="2027-08">Août 2027</option><option value="2027-09">Septembre 2027</option><option value="2027-10">Octobre 2027</option><option value="2027-11">Novembre 2027</option><option value="2027-12">Décembre 2027</option></select></div>
   <nav class="tabs" id="weekTabs">
     <button class="tab active" data-w="1">Semaine 1</button>
@@ -594,23 +593,5 @@ showWeek(monthSel.value, ((document.querySelector('.week.active')||{}).dataset||
 
 
 
-<script>
-(function(){
-  var track=document.getElementById('tickerTrack'); if(!track) return;
-  var dates=['2026-12-31','2027-01-03','2027-01-05','2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'];
-  var cards=[].slice.call(document.querySelectorAll('#mv-2027-01-1 .card'));
-  function pad(n){ return (n<10?'0':'')+n; }
-  var q=new URLSearchParams(location.search).get('date');
-  var now=new Date();
-  var t=(q && /^\d{4}-\d{2}-\d{2}$/.test(q)) ? q : (now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate()));
-  var items=[];
-  cards.forEach(function(card,i){
-    if(!dates[i] || dates[i] < t) return;
-    var h=card.querySelector('h2');
-    items.push('Post '+(i+1)+' · '+(h?h.textContent.trim():'')+' — '+dates[i]);
-  });
-  var txt = items.length ? ('Prochainement : '+items.join('   ✦   ')) : 'Semaine 1 terminée ✓';
-  track.textContent = txt+'   ✦   '+txt+'   ✦   ';
-})();
-</script>
+
 </body></html>

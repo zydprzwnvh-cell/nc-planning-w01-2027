@@ -42,6 +42,8 @@ textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;fo
 .soon .badge{display:inline-block;background:#A8843A;color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;margin-bottom:14px}
 .soon ul{margin-left:20px;font-size:16px;line-height:1.7;color:#3a352c}
 .soon p{font-size:15px;color:#6d6350;margin-top:12px;line-height:1.6}
+.idea{width:100%;margin:6px 0;padding:10px 12px;font-size:16px;line-height:1.45;border:1px solid #d8cdb4;border-radius:8px;background:#fff;font-family:inherit;color:#14110D;resize:vertical}
+.addidea{margin-top:10px;background:#14110D;color:#E2C27D;border:0;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 </style></head><body>
 <div class="wrap">
   <div class="head">
@@ -273,8 +275,8 @@ Cap Malheureux · +230 5942 4247 · noemiecollection.com
     <div class="soon">
       <h2>Janvier — Semaine 2</h2>
       <span class="badge">En préparation</span>
-      <ul><li>S'installer à Maurice — conseils pour les nouveaux arrivants</li><li>Propriétaires — estimation gratuite</li><li>Nouveaux biens à découvrir</li></ul>
-      <p>Les visuels HD et les textes prêts à copier arriveront ici chaque semaine, dans le même format que la Semaine 1.</p>
+      <div class="ideas" data-week="2"><textarea class="idea" data-key="w2-1" rows="2">S'installer à Maurice — conseils pour les nouveaux arrivants</textarea><textarea class="idea" data-key="w2-2" rows="2">Propriétaires — estimation gratuite</textarea><textarea class="idea" data-key="w2-3" rows="2">Nouveaux biens à découvrir</textarea></div><button class="addidea" data-week="2">+ Ajouter une idée</button>
+      <p>Touchez un texte pour écrire votre idée — elle reste enregistrée sur cet appareil. Les visuels HD et les textes prêts à copier arriveront ici chaque semaine, dans le même format que la Semaine 1.</p>
     </div>
   </div>
 
@@ -282,8 +284,8 @@ Cap Malheureux · +230 5942 4247 · noemiecollection.com
     <div class="soon">
       <h2>Janvier — Semaine 3</h2>
       <span class="badge">En préparation</span>
-      <ul><li>Le parcours de Noémie — la fondatrice et le refuge</li><li>Nos biens — villas, appartements, terrains, locaux</li><li>Découvrir l'Ouest — Flic en Flac, Tamarin</li><li>Nouveaux biens à découvrir</li></ul>
-      <p>Les visuels HD et les textes prêts à copier arriveront ici chaque semaine, dans le même format que la Semaine 1.</p>
+      <div class="ideas" data-week="3"><textarea class="idea" data-key="w3-1" rows="2">Le parcours de Noémie — la fondatrice et le refuge</textarea><textarea class="idea" data-key="w3-2" rows="2">Nos biens — villas, appartements, terrains, locaux</textarea><textarea class="idea" data-key="w3-3" rows="2">Découvrir l'Ouest — Flic en Flac, Tamarin</textarea><textarea class="idea" data-key="w3-4" rows="2">Nouveaux biens à découvrir</textarea></div><button class="addidea" data-week="3">+ Ajouter une idée</button>
+      <p>Touchez un texte pour écrire votre idée — elle reste enregistrée sur cet appareil. Les visuels HD et les textes prêts à copier arriveront ici chaque semaine, dans le même format que la Semaine 1.</p>
     </div>
   </div>
 
@@ -291,8 +293,8 @@ Cap Malheureux · +230 5942 4247 · noemiecollection.com
     <div class="soon">
       <h2>Janvier — Semaine 4</h2>
       <span class="badge">En préparation</span>
-      <ul><li>Notre méthode — du premier contact à la remise des clés</li><li>Rencontrer Noémie</li><li>Moving to Mauritius — test en anglais</li><li>Nouveaux biens à découvrir</li></ul>
-      <p>Les visuels HD et les textes prêts à copier arriveront ici chaque semaine, dans le même format que la Semaine 1.</p>
+      <div class="ideas" data-week="4"><textarea class="idea" data-key="w4-1" rows="2">Notre méthode — du premier contact à la remise des clés</textarea><textarea class="idea" data-key="w4-2" rows="2">Rencontrer Noémie</textarea><textarea class="idea" data-key="w4-3" rows="2">Moving to Mauritius — test en anglais</textarea><textarea class="idea" data-key="w4-4" rows="2">Nouveaux biens à découvrir</textarea></div><button class="addidea" data-week="4">+ Ajouter une idée</button>
+      <p>Touchez un texte pour écrire votre idée — elle reste enregistrée sur cet appareil. Les visuels HD et les textes prêts à copier arriveront ici chaque semaine, dans le même format que la Semaine 1.</p>
     </div>
   </div>
 
@@ -338,5 +340,29 @@ document.querySelectorAll('.tab').forEach(function(btn){
   });
 });
 (function(){ var h=(location.hash||'').replace('#semaine',''); if(['2','3','4'].indexOf(h)>=0){ document.querySelector('[data-week="'+h+'"]').click(); } })();
+
+document.querySelectorAll('.ideas').forEach(function(box){
+  var wk=box.dataset.week, saved=0;
+  try{ saved=parseInt(localStorage.getItem('nc-ideas-count-w'+wk)||'0',10)||0; }catch(e){}
+  while(box.querySelectorAll('.idea').length < saved){
+    var n=box.querySelectorAll('.idea').length+1;
+    var t=document.createElement('textarea'); t.className='idea'; t.rows=2; t.dataset.key='w'+wk+'-'+n; t.placeholder='Nouvelle idée…'; box.appendChild(t);
+  }
+});
+document.querySelectorAll('.idea').forEach(function(t){
+  try{ var v=localStorage.getItem('nc-'+t.dataset.key); if(v!==null) t.value=v; }catch(e){}
+  t.addEventListener('input', function(){ try{localStorage.setItem('nc-'+t.dataset.key, t.value);}catch(e){} });
+});
+document.querySelectorAll('.addidea').forEach(function(b){
+  b.addEventListener('click', function(){
+    var wk=b.dataset.week, box=document.querySelector('.ideas[data-week="'+wk+'"]');
+    var n=box.querySelectorAll('.idea').length+1;
+    var t=document.createElement('textarea'); t.className='idea'; t.rows=2; t.dataset.key='w'+wk+'-'+n; t.placeholder='Nouvelle idée…';
+    box.appendChild(t);
+    try{ localStorage.setItem('nc-ideas-count-w'+wk, String(n)); localStorage.setItem('nc-'+t.dataset.key,''); }catch(e){}
+    t.addEventListener('input', function(){ try{localStorage.setItem('nc-'+t.dataset.key, t.value);}catch(e){} });
+    t.focus();
+  });
+});
 </script>
 </body></html>

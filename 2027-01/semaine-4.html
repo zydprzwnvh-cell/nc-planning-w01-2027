@@ -164,7 +164,7 @@ document.querySelectorAll('.copy').forEach(function(btn){
     setTimeout(function(){btn.textContent=orig},2200);
   });
 });
-document.querySelectorAll('.dl').forEach(function(btn){
+document.querySelectorAll('.dl[data-dl]').forEach(function(btn){
   btn.addEventListener('click', async function(){
     var orig=btn.textContent; btn.textContent='Preparing…'; btn.disabled=true;
     try{ await downloadAsset(btn.dataset.dl); btn.textContent='Downloaded ✓'; }

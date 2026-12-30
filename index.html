@@ -108,7 +108,6 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
     <div class="btns">
       <button id="remindGo" class="copy">Aller au post</button>
       <button id="remindDone" class="dl">Marquer comme publié ✓</button>
-      <button id="remindNotify" class="tab2">Activer les rappels</button>
     </div>
   </div>
   
@@ -572,21 +571,7 @@ showWeek(monthSel.value, ((document.querySelector('.week.active')||{}).dataset||
     try{ localStorage.setItem(current.p.key,'1'); }catch(e){}
     render();
   });
-  document.getElementById('remindNotify').addEventListener('click', function(){
-    if(!('Notification' in window)){ this.textContent='Rappels non disponibles ici'; return; }
-    Notification.requestPermission().then(function(perm){
-      this.textContent = perm==='granted' ? 'Rappels activés ✓' : 'Rappels refusés';
-    }.bind(this));
-  });
-  setInterval(function(){
-    var d=duePost();
-    if(d && d.kind==='today' && 'Notification' in window && Notification.permission==='granted'){
-      var nk='nc-notified-'+d.p.date; var doneToday=false;
-      try{ doneToday = localStorage.getItem(nk)===todayStr(); }catch(e){}
-      if(doneToday) return;
-      try{ new Notification('Noémie Collection — Post '+d.p.n+' à publier', { body: d.p.title }); localStorage.setItem(nk, todayStr()); }catch(e){}
-    }
-  }, 60000);
+  
   render();
 })();
 </script>

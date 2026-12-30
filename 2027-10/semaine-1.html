@@ -107,6 +107,12 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
 .wknav a.active .wk{color:#E2C27D}
 .wknav a:not(.active) .wk{color:#A8843A}
 .wknav a:hover{border-color:#B9975B}
+
+.wknav{flex-wrap:nowrap;gap:8px;overflow-x:auto}
+.wknav a{flex:none;padding:8px 12px;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+.wknav a .wk{font-size:13px;letter-spacing:.04em}
+.wknav a.back{padding:8px 12px;font-size:12px}
+@media(max-width:760px){.wknav{flex-wrap:wrap}}
 </style></head>
 <body><div class="wrap"><div class="head"><img class="logo" src="/nc-planning-w01-2027/assets/logo-white.png" alt="Noémie Collection"><div class="headtext">
     <h1>Noémie Collection<br><span class="g">Planning LinkedIn</span></h1>

@@ -121,7 +121,8 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
 
 </div>
   <nav class="wknav"><a class="back" href="../index.html?hub=1">← Tous les mois</a><a href="semaine-1.html?v=31"><b class="wk">SEMAINE 1</b></a><a class="active" href="semaine-2.html?v=31"><b class="wk">SEMAINE 2</b></a><a href="semaine-3.html?v=31"><b class="wk">SEMAINE 3</b></a><a href="semaine-4.html?v=31"><b class="wk">SEMAINE 4</b></a></nav><button id="sendIdeas" class="sendbtn" style="margin-top:14px">📩 Envoyer mes idées à Ishfaque</button><div class="week active mv" id="mv-2027-10-2" data-month="2027-10" data-week="2"><div class="soon"><h2>Octobre 2027 — Semaine 2</h2><span class="badge">À préparer</span>
-      <p class="ideanote">💡 Les idées déjà remplies sont des suggestions — modifiez-les ou supprimez-les librement.</p><div class="ideas" data-week="2027-10-2"><textarea class="idea" data-key="m10w2-1" rows="2" placeholder="Votre idée pour cette semaine…"></textarea><textarea class="idea" data-key="m10w2-2" rows="2" placeholder="Autre idée…"></textarea></div><button class="addidea" data-week="2027-10-2">+ Ajouter une idée</button><p>Touchez un texte pour écrire votre idée — elle reste enregistrée sur cet appareil. Les visuels HD et les textes prêts à copier arriveront ici chaque semaine.</p></div></div>
+      <p class="ideanote">💡 Les idées déjà remplies sont des suggestions — modifiez-les ou supprimez-les librement.</p><div class="ideas" data-week="2027-10-2"><textarea class="idea" data-key="m10w2-1" rows="2" placeholder="Votre idée pour cette semaine…"></textarea><textarea class="idea" data-key="m10w2-2" rows="2" placeholder="Autre idée…"></textarea></div><button class="addidea" data-week="2027-10-2">+ Ajouter une idée</button>
+      <button id="sendIdeasBottom" class="sendbtn" style="margin:14px 0 0 8px">📩 Envoyer mes idées à Ishfaque</button><p>Touchez un texte pour écrire votre idée — elle reste enregistrée sur cet appareil. Les visuels HD et les textes prêts à copier arriveront ici chaque semaine.</p></div></div>
 <p class="foot">À valider avant publication. Planning préparé par Ishfaque Baijoo pour Noémie Collection, Cap Malheureux.</p></div><script>
 async function copyText(t){
   try{ await navigator.clipboard.writeText(t.value); return true; }catch(e){}
@@ -208,5 +209,12 @@ document.querySelectorAll('.dl').forEach(function(btn){
     });
   }
 })();
-</script></body>
+</script>
+<script>
+(function(){
+  var b=document.getElementById('sendIdeasBottom'); if(!b) return;
+  b.addEventListener('click', function(){ var top=document.getElementById('sendIdeas'); if(top) top.click(); });
+})();
+</script>
+</body>
 </html>

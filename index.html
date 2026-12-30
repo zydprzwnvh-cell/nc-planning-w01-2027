@@ -32,7 +32,7 @@ textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;fo
 .pubhint{font-size:13px;color:#6d6350;width:100%}
 .fname{margin-top:10px;font-size:13px;color:#8a7c5c}
 .foot{margin-top:28px;font-size:15px;color:#6d6350;line-height:1.6}
-@media(max-width:760px){.card{flex-direction:column;padding:16px}.thumb{width:100%;height:auto;aspect-ratio:1}.head{padding:22px 20px}.head h1{font-size:26px}.wrap{padding:16px 12px 40px}}
+@media(max-width:760px){.card{flex-direction:column;padding:18px}.thumb{width:100%;height:auto;aspect-ratio:1}.head{padding:22px 20px}.head h1{font-size:26px}.wrap{padding:24px 18px 48px}}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .tab{background:#fffdf7;border:1px solid #d8cdb4;color:#14110D;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
 .tab.active{background:#14110D;color:#E2C27D;border-color:#14110D}
@@ -451,7 +451,7 @@ monthSel.addEventListener('change', function(){ showWeek(monthSel.value, 1); win
         });
       });
       var msg = any ? ("Bonjour Ishfaque, voici mes idées pour le planning :\n\n"+lines.join("\n")) : "Bonjour Ishfaque, je vais t'écrire mes idées pour le planning ci-dessous :\n\n";
-      window.open("https://wa.me/23058048302?text="+encodeURIComponent(msg), "_blank");
+      window.location.href="https://wa.me/23058048302?text="+encodeURIComponent(msg);
     });
   }
 })();

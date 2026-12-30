@@ -16,96 +16,263 @@ body{font-family:Arial,Helvetica,sans-serif;background:#F5EFE3;color:#3a352c}
 .thumb{width:300px;height:300px;object-fit:cover;flex:none;background:#14110D}
 .body{flex:1;min-width:0}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#A8843A}
-h2{font-family:Georgia,serif;font-weight:400;font-size:22px;line-height:1.25;margin-top:4px}
-.meta{margin-top:8px;font-size:13px;color:#7a7263}
-.copy{margin-top:14px;font-size:14px;line-height:1.7;white-space:pre-wrap;color:#3a352c}
-.tags{margin-top:10px;font-size:12px;color:#998d7a}
-@media (max-width:640px){
-  .card{flex-direction:column}
-  .thumb{width:100%;height:auto;aspect-ratio:1/1}
+h2{font-family:Georgia,serif;font-weight:400;font-size:27px;color:#14110D;margin:6px 0 10px;line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:5px 11px;cursor:default}
+.pill.date{background:#EFE7D3;color:#14110D;border:1px solid #d8cdb4}
+.pill.type{border:1.5px dashed #A8843A;color:#8a6d2f;background:transparent}
+.pill.type.video{background:transparent;color:#8a6d2f;border:1.5px dashed #A8843A}
+.plat{font-size:15px;color:#8a7c5c}
+img.thumb,textarea{max-width:100%}
+textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;border:1px solid #d8cdb4;background:#fff;color:#222;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
+
+
+.pub{background:#0A66C2;color:#fff;border:0;cursor:pointer;font-family:inherit;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:9px}
+.pub .in{background:#fff;color:#0A66C2;font-weight:900;font-size:14px;border-radius:4px;padding:2px 6px;line-height:1}
+.copy:active,.dl:active,.pub:active{transform:scale(.98)}
+.pubhint{font-size:13px;color:#6d6350;width:100%}
+.fname{margin-top:10px;font-size:13px;color:#8a7c5c}
+.foot{margin-top:28px;font-size:15px;color:#6d6350;line-height:1.6}
+@media(max-width:760px){.card{flex-direction:column;padding:18px}.thumb{width:100%;height:auto;aspect-ratio:1}.head{padding:22px 20px}.head h1{font-size:26px}.wrap{padding:24px 18px 48px}}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tab{background:#fffdf7;border:1px solid #d8cdb4;color:#14110D;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.active{background:#14110D;color:#E2C27D;border-color:#14110D}
+.week{display:none}.week.active{display:block}
+.soon{background:#fffdf7;border:1px solid #d8cdb4;padding:26px 28px;margin-top:20px}
+.soon h2{font-family:Georgia,serif;font-weight:400;font-size:27px;color:#14110D;margin-bottom:6px}
+.soon .badge{display:inline-block;background:#A8843A;color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;margin-bottom:14px}
+.soon ul{margin-left:20px;font-size:16px;line-height:1.7;color:#3a352c}
+.soon p{font-size:15px;color:#6d6350;margin-top:12px;line-height:1.6}
+.idea{width:100%;margin:6px 0;padding:10px 12px;font-size:16px;line-height:1.45;border:1px solid #d8cdb4;border-radius:8px;background:#fff;font-family:inherit;color:#14110D;resize:vertical}
+
+.monthbar{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.monthbar label{font-weight:700;color:#14110D;font-size:16px}
+#monthSel{font-size:16px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid #A8843A;background:#fffdf7;color:#14110D;font-family:inherit}
+.delidea{display:block;margin:2px 0 10px;background:none;border:0;color:#A8843A;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:4px 2px}
+.head{display:flex;align-items:center;gap:24px}
+.head img.logo{height:72px;width:auto;flex:none}
+.headtext{flex:1;min-width:0}
+.pill.type::before{content:"▣ "}
+.pill.type.video::before{content:"▶ "}
+
+@media(max-width:760px){.head img.logo{height:48px}.head{gap:16px}}
+
+/* match noemiecollection.com */
+body{background:#fff;color:#696969;font-family:Lato,Arial,sans-serif}
+.wrap{background:#fff}
+.head{background:#0B0B0B}
+.head h1{font-family:Cinzel,Marcellus,serif;letter-spacing:.12em;font-size:29px}
+.head h1 .g{color:#B9975B}
+h2{font-family:Cinzel,Marcellus,serif;letter-spacing:.04em;color:#14110D}
+.card{background:#fff;border-color:#e5e5e5}
+textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-serif}
+
+
+.tab{border-radius:3px;text-transform:uppercase;letter-spacing:.07em;background:#fff;color:#696969;border:1px solid #ddd;font-size:13px}
+.tab.active{background:#0B0B0B;color:#fff;border-color:#0B0B0B}
+#monthSel{border-radius:3px;border:1px solid #ddd;background:#fff}
+.pill{border-radius:3px}
+.kicker{color:#B9975B}
+.soon .badge{border-radius:3px;background:#B9975B;text-transform:uppercase;letter-spacing:.08em}
+.reminder{margin-top:18px;background:#FBF6EA;border:2px solid #B9975B;border-radius:6px;padding:16px 20px}
+.reminder.urgent{background:#FDF0E6;border-color:#B3541E}
+.reminder strong{color:#14110D;font-size:17px;line-height:1.45;display:block}
+.reminder .btns{margin-top:10px}
+.reminder .tab2{background:#fff;border:1px solid #d8cdb4;color:#14110D;border-radius:4px;padding:11px 18px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;cursor:pointer;font-family:inherit}
+.donebadge{color:#A8843A;font-weight:700}
+.card.flash{outline:3px solid #B9975B;outline-offset:2px}
+.calbtn{background:#fff;border:1px solid #d8cdb4;color:#14110D;border-radius:4px;text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:700;padding:11px 18px;cursor:pointer;font-family:inherit}
+.ticker{overflow:hidden;background:#0B0B0B;border-top:1px solid #2a2a2a}
+.ticker-track{display:inline-block;white-space:nowrap;padding:10px 0;color:#E2C27D;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;animation:tick 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+.weekrange{font-size:13px;color:#8a7c5c;margin:14px 2px 0;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+
+.week{display:block !important}
+.wknav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.wknav a{border:1px solid #ddd;background:#fff;color:#696969;border-radius:3px;padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;font-family:Lato,Arial,sans-serif}
+.wknav a.active{background:#0B0B0B;color:#fff;border-color:#0B0B0B}
+.wknav a.back{border-color:#B9975B;color:#8a6d2f}
+.monthgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.mcard{background:#fff;border:1px solid #e5e5e5;padding:18px 20px}
+.mcard h2{font-family:Cinzel,Marcellus,serif;font-size:20px;color:#14110D;margin-bottom:12px;letter-spacing:.04em}
+.mcard a{display:block;padding:8px 0;color:#3a352c;text-decoration:none;font-size:15px;border-top:1px solid #eee;font-family:Lato,Arial,sans-serif}
+.mcard a:hover{color:#A8843A}
+.ideanote{font-size:14px;color:#8a6d2f;margin:2px 0 12px;line-height:1.5}
+
+.wknav a{padding:10px 18px;font-size:14px}
+.wknav a .wk{color:#B9975B;font-weight:900;font-size:15px;letter-spacing:.06em}
+.wknav a.active .wk{color:#E2C27D}
+.wknav a:not(.active) .wk{color:#A8843A}
+.wknav a:hover{border-color:#B9975B}
+
+.wknav{flex-wrap:nowrap;gap:8px;overflow-x:auto}
+.wknav a{flex:none;padding:8px 12px;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+.wknav a .wk{font-size:13px;letter-spacing:.04em}
+.wknav a.back{padding:8px 12px;font-size:12px}
+@media(max-width:760px){.wknav{flex-wrap:wrap}}
+
+@media(max-width:760px){
+  .head{flex-wrap:nowrap;align-items:flex-start;gap:12px;padding:18px 16px}
+  .head img.logo{height:38px}
+  .head h1{font-size:19px;letter-spacing:.05em;line-height:1.25}
+  .head p{font-size:12.5px;margin-top:4px;line-height:1.45}
+  .wrap{padding:18px 14px 40px}
+  .card{padding:14px!important}
+  .card img.thumb,.card video.thumb{width:100%!important;height:auto!important}
+  textarea{font-size:15px}
 }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="head">
-    <h1>Noémie Collection <span class="g">—</span> Janvier Semaine 4</h1>
-    <p>26–30 janvier 2027 · 3 posts LinkedIn (Mar·Mer·Ven)</p>
-  </header>
 
-  <!-- POST 4 — Mardi 26 janvier -->
-  <section class="card">
-    <img class="thumb" src="../assets/12-Jardin-Endemique.png" alt="Jardin Endémique & Animalier du Cap">
-    <div class="body">
-      <div class="kicker">Mardi 26 janvier 2027</div>
-      <h2>Le Jardin Endémique &amp; Animalier du Cap</h2>
-      <div class="meta">Pilier : Refuge / Animaux</div>
-      <div class="copy">Juste à côté de notre bureau, un refuge.
 
-Le Jardin Endémique &amp; Animalier du Cap — fondé pour offrir une seconde vie aux animaux qui en ont besoin. Tortues, cerfs, oiseaux endémiques, compagnons de tous les jours : ici, on les soigne, on les respecte, on les laisse être.
+.dl:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.22);filter:brightness(1.06)}
+.dl:active{transform:scale(.97)}
+.dl:disabled{opacity:.95;cursor:progress}
 
-Une maison, c'est aussi une vie qui s'y installe. C'est pour ça que ce refuge existe, juste à côté de l'agence. Parce que notre métier, c'est l'humain — et l'humain, ça inclut ceux qui n'ont pas de voix.
 
-Envie de venir voir ? Le jardin se visite sur rendez-vous.
-Écrivez-moi, je vous accueille.
+#sendIdeasBottom{margin:12px 0 0 0}
 
-Bien à vous,
-Noémie Barragan
-Fondatrice — Noémie Collection &amp; Jardin Endémique du Cap
-Cap Malheureux · +230 5942 4247</div>
-      <div class="tags">#JardinEndemique #RefugeAnimalier #CapMalheureux #IleMaurice #NoemieCollection #ProtectionAnimale #FauneEndemique</div>
-    </div>
-  </section>
 
-  <!-- POST 5 — Mercredi 27 janvier -->
-  <section class="card">
-    <img class="thumb" src="../assets/13-Equipe-Ecoute.png" alt="Une équipe à votre écoute">
-    <div class="body">
-      <div class="kicker">Mercredi 27 janvier 2027</div>
-      <h2>Une équipe à votre écoute</h2>
-      <div class="meta">Pilier : Fondatrice / Équipe</div>
-      <div class="copy">Une équipe à votre écoute. Pas un centre d'appels.
 
-Chez Noémie Collection, pas de standard, pas de ticket, pas de "on vous rappelle". Une personne vous suit, du premier contact jusqu'à la remise des clés. La même. Toujours.
 
-C'est ça, une agence à taille humaine : on se connaît, on se souvient, on anticipe. Que vous cherchiez une villa à Grand Baie, un appartement à Moka, un terrain à Rodrigues ou que vous vouliez louer votre bien à Flic en Flac — vous avez un interlocuteur unique, qui connaît votre dossier par cœur.
+.tab,#monthSel,.wknav a{border-radius:4px}
 
-Un projet ? Écrivez-moi. Je vous répondrai personnellement.
+.copy, .dl, .addidea, .sendbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1;
+  box-sizing: border-box;
+  vertical-align: middle;
+  height: 42px;
+  transition: transform .1s ease, filter .1s ease;
+}
+.copy, .addidea { background: #0B0B0B; color: #E2C27D; }
+.dl, .sendbtn { background: #B9975B; color: #fff; }
+.copy:active, .dl:active, .addidea:active, .sendbtn:active { transform: scale(.97); }
+.ideabars { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+</style></head>
+<body><div class="wrap"><div class="head"><img class="logo" src="/nc-planning-w01-2027/assets/logo-white.png" alt="Noémie Collection"><div class="headtext">
+    <h1>Noémie Collection<br><span class="g">Planning LinkedIn</span></h1>
+    <p>Semaine par semaine<br>Visuel à gauche · texte à droite — touchez pour modifier, copiez, téléchargez HD.</p>
+  </div>
 
-— Noémie Barragan, Noémie Collection
-Cap Malheureux · +230 5942 4247 · contact@noemiecollection.com</div>
-      <div class="tags">#AgenceATailleHumaine #NoemieCollection #ImmobilierMaurice #CapMalheureux #ServiceClient #AccompagnementPersonnalise</div>
-    </div>
-  </section>
-
-  <!-- POST 6 — Vendredi 29 janvier -->
-  <section class="card">
-    <img class="thumb" src="../assets/14-Cap-Malheureux-Point-Depart.png" alt="Cap Malheureux, notre point de départ">
-    <div class="body">
-      <div class="kicker">Vendredi 29 janvier 2027</div>
-      <h2>Cap Malheureux, notre point de départ</h2>
-      <div class="meta">Pilier : Île entière (Nord → Rodrigues) / Localisation</div>
-      <div class="copy">Cap Malheureux, notre point de départ.
-
-C'est ici, face à Coin de Mire, que tout commence pour nous : un village à taille humaine, la mer à deux pas, Grand Baie à quelques minutes — et toute l'île derrière.
-
-Le Nord, nous le connaissons les yeux fermés. Le reste de Maurice aussi : de Flic en Flac à Tamarin, de Moka à Rodrigues, nous accompagnons sur toute l'île, de l'intérieur.
-
-Vous cherchez dans le Nord ? Parlons-en simplement.
-
-— Noémie Barragan, Noémie Collection
-Cap Malheureux · +230 5942 4247 · noemiecollection.com</div>
-      <div class="tags">#CapMalheureux #CoinDeMire #GrandBaie #NordMaurice #ImmobilierMaurice #NoemieCollection #IleMaurice</div>
-    </div>
-  </section>
-
-  <footer style="margin-top:40px;padding-top:20px;border-top:1px solid #d8cdb4;color:#7a7263;font-size:13px;text-align:center">
-    Noémie Collection · Cap Malheureux, Île Maurice · noemiecollection.com
-  </footer>
 </div>
+  <nav class="wknav"><a class="back" href="../index.html?hub=1">← Tous les mois</a><a href="semaine-1.html?v=31"><b class="wk">SEMAINE 1</b> · 31 déc – 8 jan</a><a href="semaine-2.html?v=31"><b class="wk">SEMAINE 2</b> · 12 – 14 jan</a><a href="semaine-3.html?v=31"><b class="wk">SEMAINE 3</b> · 19 – 23 jan</a><a class="active" href="semaine-4.html?v=31"><b class="wk">SEMAINE 4</b> · 26 – 30 jan</a></nav><button id="sendIdeas" class="sendbtn" style="margin-top:14px">📩 Envoyer mes idées à Ishfaque</button><div class="week active mv" id="mv-2027-01-4" data-month="2027-01" data-week="4">
+  <p class="weekrange" data-range="26 – 30 jan">26 – 30 jan</p>
+    <div class="soon">
+      <h2>Janvier — Semaine 4</h2>
+      <span class="badge">En préparation</span>
+      <p class="ideanote">💡 Les idées déjà remplies sont des suggestions — modifiez-les ou supprimez-les librement.</p>
+      <div class="ideas" data-week="4"><textarea class="idea" data-key="w4-1" rows="2">Notre méthode — du premier contact à la remise des clés</textarea><textarea class="idea" data-key="w4-2" rows="2">Rencontrer Noémie</textarea><textarea class="idea" data-key="w4-3" rows="2">Moving to Mauritius — test en anglais</textarea><textarea class="idea" data-key="w4-4" rows="2">Nouveaux biens à découvrir</textarea></div><div class="ideabars"><button class="addidea" data-week="4">+ Ajouter une idée</button><button id="sendIdeasBottom" class="sendbtn">📩 Envoyer mes idées à Ishfaque</button></div>
+      <p>Touchez un texte pour écrire votre idée — elle reste enregistrée sur cet appareil. Les visuels HD et les textes prêts à copier arriveront ici chaque semaine, dans le même format que la Semaine 1.</p>
+    </div>
+  </div>
 
-<script>
+<p class="foot">À valider avant publication. Planning préparé par Ishfaque Baijoo pour Noémie Collection, Cap Malheureux.</p></div><script>
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t.value); return true; }catch(e){}
+  t.focus(); t.select();
+  try{ return document.execCommand('copy'); }catch(e){ return false; }
+}
+async function downloadAsset(url, onProgress){
+  var res=await fetch(url); if(!res.ok) throw new Error(res.status);
+  var total=parseInt(res.headers.get('content-length')||'0',10);
+  var reader=res.body&&res.body.getReader?res.body.getReader():null;
+  var blob;
+  if(reader){
+    var chunks=[], got=0;
+    while(true){
+      var r=await reader.read();
+      if(r.done) break;
+      chunks.push(r.value); got+=r.value.length;
+      if(onProgress) onProgress(total? Math.min(100, Math.round(got/total*100)) : null);
+    }
+    blob=new Blob(chunks, {type: res.headers.get('content-type')||'application/octet-stream'});
+  } else {
+    blob=await res.blob();
+    if(onProgress) onProgress(100);
+  }
+  var o=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=o; a.download=url.split('/').pop();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(o)},4000);
+}
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', async function(){
+    var t=document.getElementById(btn.dataset.cap), orig=btn.textContent;
+    var ok=await copyText(t);
+    btn.textContent = ok ? 'Copié ✓' : 'Sélectionné — appuyez sur Cmd/Ctrl+C';
+    setTimeout(function(){btn.textContent=orig},2200);
+  });
+});
+document.querySelectorAll('.dl[data-dl]').forEach(function(btn){
+  btn.addEventListener('click', async function(){
+    if(btn.disabled) return;
+    var orig=btn.textContent; btn.disabled=true; btn.style.background='';
+    btn.textContent='Téléchargement… 0 %';
+    function setP(p){
+      if(p===null){ btn.style.background='linear-gradient(to right,#7a5f22 50%,#B9975B 50%)'; btn.textContent='Téléchargement…'; return; }
+      btn.style.background='linear-gradient(to right,#7a5f22 '+p+'%,#B9975B '+p+'%)';
+      btn.textContent='Téléchargement… '+p+' %';
+    }
+    try{ await downloadAsset(btn.dataset.dl, setP); btn.textContent='Téléchargé ✓'; }
+    catch(e){ btn.textContent='Ouvrir le fichier'; window.open(btn.dataset.dl,'_blank'); }
+    setTimeout(function(){btn.textContent=orig; btn.disabled=false; btn.style.background='';},1800);
+  });
+});
+</script><script>
 (function(){
+  function keyFor(wk,n){ return wk.indexOf("2027-")===0 ? ("m"+wk.split("-")[1]+"w"+wk.split("-")[2]+"-"+n) : ("w"+wk+"-"+n); }
+  function saveCount(box){ try{ localStorage.setItem("nc-ideas-count-w"+box.dataset.week, String(box.querySelectorAll(".idea").length)); }catch(e){} }
+  function attachDelete(t){
+    var b=document.createElement("button"); b.type="button"; b.className="delidea"; b.textContent="✕ Supprimer";
+    b.addEventListener("click", function(){
+      var box=t.closest(".ideas");
+      try{ localStorage.removeItem("nc-"+t.dataset.key); }catch(e){}
+      t.remove(); b.remove(); if(box) saveCount(box);
+    });
+    t.after(b);
+  }
+  var defaults={};
+  document.querySelectorAll(".idea").forEach(function(t){ defaults[t.dataset.key]=t.value; });
+  document.querySelectorAll(".ideas").forEach(function(box){
+    var wk=box.dataset.week, saved=0;
+    try{ saved=parseInt(localStorage.getItem("nc-ideas-count-w"+wk)||"0",10)||0; }catch(e){}
+    while(box.querySelectorAll(".idea").length < saved){
+      var n=box.querySelectorAll(".idea").length+1;
+      var t=document.createElement("textarea"); t.className="idea"; t.rows=2; t.dataset.key=keyFor(wk,n); t.placeholder="Nouvelle idée…";
+      box.appendChild(t);
+    }
+  });
+  document.querySelectorAll(".idea").forEach(function(t){
+    try{ var v=localStorage.getItem("nc-"+t.dataset.key); if(v!==null) t.value=v; }catch(e){}
+    t.addEventListener("input", function(){ try{ localStorage.setItem("nc-"+t.dataset.key, t.value); }catch(e){} });
+    attachDelete(t);
+  });
+  document.querySelectorAll(".addidea").forEach(function(b){
+    b.addEventListener("click", function(){
+      var wk=b.dataset.week;
+      var box=document.querySelector('.ideas[data-week="'+wk+'"]');
+      if(!box) return;
+      var n=box.querySelectorAll(".idea").length+1;
+      var t=document.createElement("textarea"); t.className="idea"; t.rows=2; t.dataset.key=keyFor(wk,n); t.placeholder="Nouvelle idée…";
+      box.appendChild(t); attachDelete(t); saveCount(box);
+      try{ localStorage.setItem("nc-"+t.dataset.key,""); }catch(e){}
+      t.focus();
+    });
+  });
   var sendBtn=document.getElementById("sendIdeas");
   if(sendBtn){
     sendBtn.addEventListener("click", function(){

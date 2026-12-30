@@ -189,7 +189,7 @@ document.querySelectorAll('.copy').forEach(function(btn){
   btn.addEventListener('click', async function(){
     var t=document.getElementById(btn.dataset.cap), orig=btn.textContent;
     var ok=await copyText(t);
-    btn.textContent = ok ? 'Copied ✓' : 'Selected — press Cmd/Ctrl+C';
+    btn.textContent = ok ? 'Copié ✓' : 'Sélectionné — appuyez sur Cmd/Ctrl+C';
     setTimeout(function(){btn.textContent=orig},2200);
   });
 });

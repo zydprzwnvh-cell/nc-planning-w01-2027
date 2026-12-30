@@ -352,6 +352,7 @@ Un projet pour 2027 ? Commencez par une conversation.
   </div>
 
   <div class="week" id="mv-2027-01-4" data-month="2027-01" data-week="4">
+  <p class="weekrange" data-range="26 – 30 jan">26 – 30 jan</p>
     <div class="soon">
       <h2>Janvier — Semaine 4</h2>
       <span class="badge">En préparation</span>
@@ -587,4 +588,19 @@ showWeek(monthSel.value, ((document.querySelector('.week.active')||{}).dataset||
 
 
 
+
+<script>
+(function(){
+  function upd(){
+    var ms=document.getElementById('monthSel'); if(!ms) return;
+    document.querySelectorAll('#weekTabs .tab').forEach(function(b){
+      var sec=document.querySelector('.week[data-month="'+ms.value+'"][data-week="'+b.dataset.w+'"]');
+      var r=sec?sec.querySelector('.weekrange'):null;
+      b.textContent='Semaine '+b.dataset.w+(r?' · '+r.dataset.range:'');
+    });
+  }
+  var ms=document.getElementById('monthSel');
+  if(ms){ ms.addEventListener('change', function(){ setTimeout(upd,0); }); upd(); }
+})();
+</script>
 </body></html>

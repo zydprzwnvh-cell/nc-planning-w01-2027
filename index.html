@@ -22,7 +22,7 @@ h2{font-family:Georgia,serif;font-weight:400;font-size:27px;color:#14110D;margin
 textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;border:1px solid #d8cdb4;background:#fff;color:#222;resize:vertical}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
 .copy{background:#14110D;color:#E2C27D;border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer}
-.dl{background:#A8843A;color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700}
+.dl{background:#A8843A;color:#fff;border:0;cursor:pointer;font-family:inherit;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700}
 .copy:active,.dl:active{transform:scale(.98)}
 .fname{margin-top:10px;font-size:13px;color:#8a7c5c}
 .foot{margin-top:28px;font-size:15px;color:#6d6350;line-height:1.6}
@@ -53,7 +53,7 @@ Cap Malheureux · +230 5942 4247 · noemiecollection.com
 #BonneAnnée2027 #CapMalheureux #IleMaurice #ImmobilierMaurice</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap1">Copy caption</button>
-        <a class="dl" href="assets/01-Bonne-annee-2027.png" download="01-Bonne-annee-2027.png">Download HD image</a>
+        <button class="dl" data-dl="assets/01-Bonne-annee-2027.png">Download HD image</button>
       </div>
       <div class="fname">01-Bonne-annee-2027.png</div>
     </div>
@@ -80,7 +80,7 @@ Bienvenue chez vous, bienvenue chez nous.
 #UneAdresseUnArtDeVivre #CapMalheureux #IleMaurice #ImmobilierMaurice #NoemieCollection</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap2">Copy caption</button>
-        <a class="dl" href="assets/02-Une-adresse-un-art-de-vivre.png" download="02-Une-adresse-un-art-de-vivre.png">Download HD image</a>
+        <button class="dl" data-dl="assets/02-Une-adresse-un-art-de-vivre.png">Download HD image</button>
       </div>
       <div class="fname">02-Une-adresse-un-art-de-vivre.png</div>
     </div>
@@ -106,7 +106,7 @@ Noémie Barragan
 Fondatrice — Noémie Collection, Cap Malheureux</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap3">Copy caption</button>
-        <a class="dl" href="assets/03-Une-agence-a-taille-humaine.mp4" download="03-Une-agence-a-taille-humaine.mp4">Download HD video (MP4)</a>
+        <button class="dl" data-dl="assets/03-Une-agence-a-taille-humaine.mp4">Download HD video (MP4)</button>
       </div>
       <div class="fname">03-Une-agence-a-taille-humaine.mp4</div>
     </div>
@@ -136,7 +136,7 @@ Dites-moi ce que vous cherchez — je m&#x27;occupe du reste.
 #ImmobilierMaurice #AcheterALouer #CapMalheureux #SInstallerAMaurice</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap4">Copy caption</button>
-        <a class="dl" href="assets/04-Services.png" download="04-Services.png">Download HD image</a>
+        <button class="dl" data-dl="assets/04-Services.png">Download HD image</button>
       </div>
       <div class="fname">04-Services.png</div>
     </div>
@@ -162,7 +162,7 @@ Noémie Barragan
 Fondatrice — Noémie Collection, Cap Malheureux · +230 5942 4247</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap5">Copy caption</button>
-        <a class="dl" href="assets/05-Rencontrer-Noemie.png" download="05-Rencontrer-Noemie.png">Download HD image</a>
+        <button class="dl" data-dl="assets/05-Rencontrer-Noemie.png">Download HD image</button>
       </div>
       <div class="fname">05-Rencontrer-Noemie.png</div>
     </div>
@@ -184,7 +184,7 @@ Vous cherchez dans le Nord ? Parlons-en simplement.
 — Noémie Barragan, Noémie Collection · +230 5942 4247</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap6">Copy caption</button>
-        <a class="dl" href="assets/06-Cap-Malheureux.png" download="06-Cap-Malheureux.png">Download HD image</a>
+        <button class="dl" data-dl="assets/06-Cap-Malheureux.png">Download HD image</button>
       </div>
       <div class="fname">06-Cap-Malheureux.png</div>
     </div>
@@ -206,7 +206,7 @@ Un projet pour 2027 ? Commencez par une conversation.
 #NosBiens #ImmobilierMaurice #IleMaurice #CapMalheureux</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap7">Copy caption</button>
-        <a class="dl" href="assets/07-Nos-biens.png" download="07-Nos-biens.png">Download HD image</a>
+        <button class="dl" data-dl="assets/07-Nos-biens.png">Download HD image</button>
       </div>
       <div class="fname">07-Nos-biens.png</div>
     </div>
@@ -231,7 +231,7 @@ Cap Malheureux · +230 5942 4247 · noemiecollection.com
 #TouteLIle #DuNordARodrigues #ImmobilierMaurice #CapMalheureux</textarea>
       <div class="btns">
         <button class="copy" data-cap="cap8">Copy caption</button>
-        <a class="dl" href="assets/08-Toute-lile.png" download="08-Toute-lile.png">Download HD image</a>
+        <button class="dl" data-dl="assets/08-Toute-lile.png">Download HD image</button>
       </div>
       <div class="fname">08-Toute-lile.png</div>
     </div>
@@ -251,6 +251,26 @@ document.querySelectorAll('.copy').forEach(function(btn){
     var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
     btn.textContent = ok ? 'Copied ✓' : 'Selected — press Cmd/Ctrl+C';
     setTimeout(function(){btn.textContent=orig},2200);
+  });
+});
+
+document.querySelectorAll('.dl').forEach(function(btn){
+  btn.addEventListener('click', async function(){
+    var url=btn.dataset.dl, name=url.split('/').pop(), orig=btn.textContent;
+    btn.textContent='Preparing…'; btn.disabled=true;
+    try{
+      var res=await fetch(url); if(!res.ok) throw new Error(res.status);
+      var blob=await res.blob();
+      var o=URL.createObjectURL(blob);
+      var a=document.createElement('a'); a.href=o; a.download=name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(o)},4000);
+      btn.textContent='Downloaded ✓';
+    }catch(e){
+      btn.textContent='Tap to open';
+      window.open(url,'_blank');
+    }
+    setTimeout(function(){btn.textContent=orig; btn.disabled=false;},2200);
   });
 });
 </script>

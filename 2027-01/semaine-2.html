@@ -124,6 +124,11 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
   .card img.thumb,.card video.thumb{width:100%!important;height:auto!important}
   textarea{font-size:15px}
 }
+
+.dl{position:relative;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.dl:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.22);filter:brightness(1.06)}
+.dl:active{transform:scale(.97)}
+.dl:disabled{opacity:.95;cursor:progress}
 </style></head>
 <body><div class="wrap"><div class="head"><img class="logo" src="/nc-planning-w01-2027/assets/logo-white.png" alt="Noémie Collection"><div class="headtext">
     <h1>Noémie Collection<br><span class="g">Planning LinkedIn</span></h1>
@@ -234,9 +239,25 @@ async function copyText(t){
   t.focus(); t.select();
   try{ return document.execCommand('copy'); }catch(e){ return false; }
 }
-async function downloadAsset(url){
+async function downloadAsset(url, onProgress){
   var res=await fetch(url); if(!res.ok) throw new Error(res.status);
-  var blob=await res.blob(); var o=URL.createObjectURL(blob);
+  var total=parseInt(res.headers.get('content-length')||'0',10);
+  var reader=res.body&&res.body.getReader?res.body.getReader():null;
+  var blob;
+  if(reader){
+    var chunks=[], got=0;
+    while(true){
+      var r=await reader.read();
+      if(r.done) break;
+      chunks.push(r.value); got+=r.value.length;
+      if(onProgress) onProgress(total? Math.min(100, Math.round(got/total*100)) : null);
+    }
+    blob=new Blob(chunks, {type: res.headers.get('content-type')||'application/octet-stream'});
+  } else {
+    blob=await res.blob();
+    if(onProgress) onProgress(100);
+  }
+  var o=URL.createObjectURL(blob);
   var a=document.createElement('a'); a.href=o; a.download=url.split('/').pop();
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){URL.revokeObjectURL(o)},4000);

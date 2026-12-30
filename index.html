@@ -74,6 +74,13 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
 .pill{border-radius:3px}
 .kicker{color:#B9975B}
 .soon .badge{border-radius:3px;background:#B9975B;text-transform:uppercase;letter-spacing:.08em}
+.reminder{margin-top:18px;background:#FBF6EA;border:2px solid #B9975B;border-radius:6px;padding:16px 20px}
+.reminder.urgent{background:#FDF0E6;border-color:#B3541E}
+.reminder strong{color:#14110D;font-size:17px;line-height:1.45;display:block}
+.reminder .btns{margin-top:10px}
+.reminder .tab2{background:#fff;border:1px solid #d8cdb4;color:#14110D;border-radius:4px;padding:11px 18px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;cursor:pointer;font-family:inherit}
+.donebadge{color:#A8843A;font-weight:700}
+.card.flash{outline:3px solid #B9975B;outline-offset:2px}
 </style></head><body>
 <div class="wrap">
   <div class="head"><img class="logo" src="assets/logo-white.png" alt="Noémie Collection"><div class="headtext">
@@ -90,6 +97,15 @@ textarea,.idea{border-color:#ddd;border-radius:3px;font-family:Lato,Arial,sans-s
     <button class="tab" data-w="4">Semaine 4</button>
   </nav>
   <button id="sendIdeas" class="sendbtn">📩 Envoyer mes idées à Ishfaque</button>
+  <div id="reminder" class="reminder" hidden>
+    <strong id="remindTitle"></strong>
+    <div class="btns">
+      <button id="remindGo" class="copy">Aller au post</button>
+      <button id="remindDone" class="dl">Marquer comme publié ✓</button>
+      <button id="remindNotify" class="tab2">Activer les rappels</button>
+    </div>
+  </div>
+  
 
   <div class="week active" id="mv-2027-01-1" data-month="2027-01" data-week="1">
   <section class="card">
@@ -473,6 +489,89 @@ monthSel.addEventListener('change', function(){ showWeek(monthSel.value, 1); win
       window.location.href="https://wa.me/23058048302?text="+encodeURIComponent(msg);
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var box=document.getElementById('reminder'); if(!box) return;
+  var titleEl=document.getElementById('remindTitle');
+  var dates=['2026-12-31','2027-01-03','2027-01-05','2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'];
+  var cards=[].slice.call(document.querySelectorAll('#mv-2027-01-1 .card'));
+  var posts=cards.map(function(card,i){
+    var h=card.querySelector('h2');
+    return { n:i+1, date:dates[i], title:h?h.textContent.trim():'Post '+(i+1), card:card,
+             key:'nc-done-'+dates[i]+'-p'+(i+1) };
+  }).filter(function(x){ return x.date; });
+  function pad(n){ return (n<10?'0':'')+n; }
+  function todayStr(){
+    var q=new URLSearchParams(location.search).get('date');
+    if(q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    var d=new Date();
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  function isDone(p){ try{ return localStorage.getItem(p.key)==='1'; }catch(e){ return false; } }
+  function badge(p){
+    var k=p.card.querySelector('.kicker');
+    if(k && k.indexOf('✓ Publié')<0) k.textContent = k.textContent;
+  }
+  function applyBadges(){
+    posts.forEach(function(p){
+      var k=p.card.querySelector('.kicker');
+      if(k && isDone(p) && k.textContent.indexOf('✓ Publié')<0) k.textContent += ' · ✓ Publié';
+      if(k && !isDone(p)) k.textContent = k.textContent.replace(' · ✓ Publié','');
+    });
+  }
+  function duePost(){
+    var t=todayStr();
+    var today=posts.filter(function(p){ return p.date===t && !isDone(p); })[0];
+    if(today) return {p:today, kind:'today'};
+    var missed=posts.filter(function(p){ return p.date<t && !isDone(p); });
+    if(missed.length) return {p:missed[missed.length-1], kind:'missed'};
+    var next=posts.filter(function(p){ return p.date>t; })[0];
+    if(next){
+      var diff=(new Date(next.date+'T12:00:00')-new Date(t+'T12:00:00'))/86400000;
+      if(diff<=2) return {p:next, kind:'soon'};
+    }
+    return null;
+  }
+  var current=null;
+  function render(){
+    applyBadges();
+    var d=duePost();
+    current=d;
+    if(!d){ box.hidden=true; return; }
+    box.hidden=false;
+    box.classList.toggle('urgent', d.kind!=='soon');
+    if(d.kind==='today') titleEl.textContent='📣 Aujourd’hui : Post '+d.p.n+' — '+d.p.title+' à publier';
+    else if(d.kind==='missed') titleEl.textContent='⏰ Post '+d.p.n+' — '+d.p.title+' devait être publié le '+d.p.date+' (pas encore marqué comme publié)';
+    else titleEl.textContent='Prochain post : Post '+d.p.n+' — '+d.p.title+' ('+d.p.date+')';
+    document.getElementById('remindDone').hidden = (d.kind==='soon');
+  }
+  document.getElementById('remindGo').addEventListener('click', function(){
+    if(!current) return;
+    current.p.card.scrollIntoView({behavior:'smooth', block:'center'});
+    current.p.card.classList.add('flash');
+    setTimeout(function(){ current.p.card.classList.remove('flash'); }, 2500);
+  });
+  document.getElementById('remindDone').addEventListener('click', function(){
+    if(!current) return;
+    try{ localStorage.setItem(current.p.key,'1'); }catch(e){}
+    render();
+  });
+  document.getElementById('remindNotify').addEventListener('click', function(){
+    if(!('Notification' in window)){ this.textContent='Rappels non disponibles ici'; return; }
+    Notification.requestPermission().then(function(perm){
+      this.textContent = perm==='granted' ? 'Rappels activés ✓' : 'Rappels refusés';
+    }.bind(this));
+  });
+  setInterval(function(){
+    var d=duePost();
+    if(d && d.kind==='today' && 'Notification' in window && Notification.permission==='granted'){
+      try{ new Notification('Noémie Collection — Post '+d.p.n+' à publier', { body: d.p.title }); }catch(e){}
+    }
+  }, 60000);
+  render();
 })();
 </script>
 </body></html>

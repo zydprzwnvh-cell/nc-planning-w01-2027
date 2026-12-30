@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noémie Collection — Planning Semaine 1</title>
+<title>Noémie Collection — Planning LinkedIn</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:hidden}
@@ -9,7 +9,7 @@ body{font-family:Arial,Helvetica,sans-serif;background:#F5EFE3;color:#3a352c}
 .head{background:#14110D;color:#F5EFE3;padding:30px 34px}
 .head h1{font-family:Georgia,serif;font-weight:400;font-size:32px;line-height:1.2}
 .head h1 .g{color:#E2C27D}
-.head p{margin-top:8px;font-size:16px;color:#ddd2b8;line-height:1.5}
+.head p{margin-top:6px;font-size:14px;color:#ddd2b8;line-height:1.5}
 .card{display:flex;gap:26px;background:#fffdf7;border:1px solid #d8cdb4;padding:24px;margin-top:20px}
 .thumb{width:300px;height:300px;object-fit:cover;flex:none;background:#14110D}
 .body{flex:1;min-width:0}
@@ -47,20 +47,30 @@ textarea{width:100%;margin-top:14px;padding:14px;font-family:Arial,sans-serif;fo
 .monthbar{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
 .monthbar label{font-weight:700;color:#14110D;font-size:16px}
 #monthSel{font-size:16px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid #A8843A;background:#fffdf7;color:#14110D;font-family:inherit}
+.delidea{display:block;margin:2px 0 10px;background:none;border:0;color:#A8843A;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:4px 2px}
+.head{display:flex;align-items:center;gap:24px}
+.head img.logo{height:72px;width:auto;flex:none}
+.headtext{flex:1;min-width:0}
+.pill.type::before{content:"▣ "}
+.pill.type.video::before{content:"▶ "}
+.sendbtn{margin-top:14px;background:#A8843A;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+@media(max-width:760px){.head img.logo{height:48px}.head{gap:16px}}
 </style></head><body>
 <div class="wrap">
-  <div class="head">
-    <h1>Noémie Collection — <span class="g">Planning semaine 1</span></h1>
-    <p>31 décembre 2026 au 10 janvier 2027 · 8 publications<br>Visuel à gauche, caption à droite — touchez un texte pour le modifier, <b>Copy caption</b> copie votre version, <b>Download HD</b> enregistre le visuel.</p>
+  <div class="head"><img class="logo" src="assets/logo-white.png" alt="Noémie Collection"><div class="headtext">
+    <h1>Noémie Collection — <span class="g">Planning LinkedIn</span></h1>
+    <p>Janvier 2027 · semaine par semaine<br>Visuel à gauche · texte à droite — touchez pour modifier, copiez, téléchargez HD.</p>
   </div>
 
-<div class="monthbar"><label for="monthSel">Mois</label><select id="monthSel"><option value="2027-01" selected>Janvier 2027</option><option value="2027-02">Février 2027</option><option value="2027-03">Mars 2027</option><option value="2027-04">Avril 2027</option><option value="2027-05">Mai 2027</option><option value="2027-06">Juin 2027</option><option value="2027-07">Juillet 2027</option><option value="2027-08">Août 2027</option><option value="2027-09">Septembre 2027</option><option value="2027-10">Octobre 2027</option><option value="2027-11">Novembre 2027</option><option value="2027-12">Décembre 2027</option></select></div>
+</div></div>
+  <div class="monthbar"><label for="monthSel">Mois</label><select id="monthSel"><option value="2027-01" selected>Janvier 2027</option><option value="2027-02">Février 2027</option><option value="2027-03">Mars 2027</option><option value="2027-04">Avril 2027</option><option value="2027-05">Mai 2027</option><option value="2027-06">Juin 2027</option><option value="2027-07">Juillet 2027</option><option value="2027-08">Août 2027</option><option value="2027-09">Septembre 2027</option><option value="2027-10">Octobre 2027</option><option value="2027-11">Novembre 2027</option><option value="2027-12">Décembre 2027</option></select></div>
   <nav class="tabs" id="weekTabs">
     <button class="tab active" data-w="1">Semaine 1</button>
     <button class="tab" data-w="2">Semaine 2</button>
     <button class="tab" data-w="3">Semaine 3</button>
     <button class="tab" data-w="4">Semaine 4</button>
   </nav>
+  <button id="sendIdeas" class="sendbtn">📩 Envoyer mes idées à Ishfaque</button>
 
   <div class="week active" id="mv-2027-01-1" data-month="2027-01" data-week="1">
   <section class="card">
@@ -386,5 +396,64 @@ function showWeek(m,w){
 document.querySelectorAll('#weekTabs .tab').forEach(function(b){ b.addEventListener('click', function(){ showWeek(monthSel.value, b.dataset.w); window.scrollTo({top:0,behavior:'smooth'}); }); });
 monthSel.addEventListener('change', function(){ showWeek(monthSel.value, 1); window.scrollTo({top:0,behavior:'smooth'}); });
 (function(){ var h=(location.hash||'').match(/m(2027-\d\d)s([1-4])/); if(h){ var sec=document.querySelector('.week[data-month="'+h[1]+'"][data-week="'+h[2]+'"]'); if(sec){ monthSel.value=h[1]; showWeek(h[1], h[2]); } } })();
+</script>
+
+<script>
+(function(){
+  function keyFor(wk,n){ return wk.indexOf("2027-")===0 ? ("m"+wk.split("-")[1]+"w"+wk.split("-")[2]+"-"+n) : ("w"+wk+"-"+n); }
+  function saveCount(box){ try{ localStorage.setItem("nc-ideas-count-w"+box.dataset.week, String(box.querySelectorAll(".idea").length)); }catch(e){} }
+  function attachDelete(t){
+    var b=document.createElement("button"); b.type="button"; b.className="delidea"; b.textContent="✕ Supprimer";
+    b.addEventListener("click", function(){
+      var box=t.closest(".ideas");
+      try{ localStorage.removeItem("nc-"+t.dataset.key); }catch(e){}
+      t.remove(); b.remove(); if(box) saveCount(box);
+    });
+    t.after(b);
+  }
+  var defaults={};
+  document.querySelectorAll(".idea").forEach(function(t){ defaults[t.dataset.key]=t.value; });
+  document.querySelectorAll(".ideas").forEach(function(box){
+    var wk=box.dataset.week, saved=0;
+    try{ saved=parseInt(localStorage.getItem("nc-ideas-count-w"+wk)||"0",10)||0; }catch(e){}
+    while(box.querySelectorAll(".idea").length < saved){
+      var n=box.querySelectorAll(".idea").length+1;
+      var t=document.createElement("textarea"); t.className="idea"; t.rows=2; t.dataset.key=keyFor(wk,n); t.placeholder="Nouvelle idée…";
+      box.appendChild(t);
+    }
+  });
+  document.querySelectorAll(".idea").forEach(function(t){
+    try{ var v=localStorage.getItem("nc-"+t.dataset.key); if(v!==null) t.value=v; }catch(e){}
+    t.addEventListener("input", function(){ try{ localStorage.setItem("nc-"+t.dataset.key, t.value); }catch(e){} });
+    attachDelete(t);
+  });
+  document.querySelectorAll(".addidea").forEach(function(b){
+    b.addEventListener("click", function(){
+      var wk=b.dataset.week;
+      var box=document.querySelector('.ideas[data-week="'+wk+'"]');
+      if(!box) return;
+      var n=box.querySelectorAll(".idea").length+1;
+      var t=document.createElement("textarea"); t.className="idea"; t.rows=2; t.dataset.key=keyFor(wk,n); t.placeholder="Nouvelle idée…";
+      box.appendChild(t); attachDelete(t); saveCount(box);
+      try{ localStorage.setItem("nc-"+t.dataset.key,""); }catch(e){}
+      t.focus();
+    });
+  });
+  var sendBtn=document.getElementById("sendIdeas");
+  if(sendBtn){
+    sendBtn.addEventListener("click", function(){
+      var lines=[], any=false;
+      document.querySelectorAll(".week").forEach(function(sec){
+        var m=sec.dataset.month||"", months={"2027-01":"Janvier","2027-02":"Février","2027-03":"Mars","2027-04":"Avril","2027-05":"Mai","2027-06":"Juin","2027-07":"Juillet","2027-08":"Août","2027-09":"Septembre","2027-10":"Octobre","2027-11":"Novembre","2027-12":"Décembre"};
+        sec.querySelectorAll(".idea").forEach(function(t,i){
+          var changed = (t.value||"").trim() && (defaults[t.dataset.key]===undefined || t.value!==defaults[t.dataset.key]);
+          if(changed){ any=true; lines.push((months[m]||m)+" — Semaine "+sec.dataset.week+" · idée "+(i+1)+": "+t.value.trim()); }
+        });
+      });
+      var msg = any ? ("Bonjour Ishfaque, voici mes idées pour le planning :\n\n"+lines.join("\n")) : "Bonjour Ishfaque, je vais t'écrire mes idées pour le planning ci-dessous :\n\n";
+      window.open("https://wa.me/23058048302?text="+encodeURIComponent(msg), "_blank");
+    });
+  }
+})();
 </script>
 </body></html>

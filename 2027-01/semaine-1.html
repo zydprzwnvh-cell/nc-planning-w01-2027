@@ -310,7 +310,7 @@ async function downloadAsset(url, onProgress){
     if(onProgress) onProgress(100);
   }
   var o=URL.createObjectURL(blob);
-  var a=document.createElement('a'); a.href=o; a.download=url.split('/').pop();
+  var a=document.createElement('a'); a.href=o; a.download=url.split('/').pop().split('?')[0];
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){URL.revokeObjectURL(o)},4000);
 }
